@@ -191,6 +191,7 @@ textarea:focus {
 
 .task-list__empty {
   color: #94a3b8;
+  color: #7b7b91;
   font-style: italic;
 }
 
@@ -258,6 +259,57 @@ textarea:focus {
   }
 
   .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f7f8ff;
+}
+
+.task__details {
+  display: grid;
+  gap: 6px;
+}
+
+.task__title {
+  font-weight: 600;
+}
+
+.task__meta {
+  font-size: 0.85rem;
+  color: #6b6b82;
+}
+
+.priority {
+  background: #fff1f0;
+  color: #b42318;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.priority--medium {
+  background: #fff7e6;
+  color: #b54708;
+}
+
+.priority--low {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.muted {
+  color: #6b6b82;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .app__header {
     flex-direction: column;
     align-items: flex-start;
   }

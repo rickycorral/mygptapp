@@ -88,10 +88,9 @@ const App = () => {
 
     instance.addEventListener("error", (event) => {
       setIsRecording(false);
-      const message =
-        event.error === "not-allowed"
-          ? "Microphone access denied. Allow access and try again."
-          : "Something went wrong. Please try recording again.";
+      const message = event.error === "not-allowed"
+        ? "Microphone access denied. Allow access and try again."
+        : "Something went wrong. Please try recording again.";
       setStatus(message);
     });
 
@@ -133,175 +132,103 @@ const App = () => {
     setStatus("List cleared. Ready for a new recording.");
   };
 
-  return React.createElement(
-    "div",
-    { className: "page" },
-    React.createElement(
-      "header",
-      { className: "hero" },
-      React.createElement(
-        "div",
-        null,
-        React.createElement("p", { className: "hero__eyebrow" }, "Daily focus"),
-        React.createElement("h1", null, "Voice Task Prioritizer"),
-        React.createElement(
-          "p",
-          { className: "hero__subtitle" },
-          "Capture tasks by voice or text, then get a ranked to-do list."
-        )
-      ),
-      React.createElement(
-        "div",
-        { className: "hero__actions" },
-        React.createElement(
-          "button",
-          {
-            className: isRecording
-              ? "button button--recording"
-              : "button button--primary",
-            type: "button",
-            onClick: handleRecord,
-            disabled: !recognitionReady,
-          },
-          isRecording ? "Stop recording" : "Start recording"
-        ),
-        React.createElement(
-          "button",
-          {
-            className: "button button--ghost",
-            type: "button",
-            onClick: handleClear,
-          },
-          "Clear list"
-        )
-      )
-    ),
-    React.createElement(
-      "section",
-      { className: "grid" },
-      React.createElement(
-        "div",
-        { className: "card card--status" },
-        React.createElement(
-          "div",
-          null,
-          React.createElement("h2", null, "Recording status"),
-          React.createElement("p", { className: "status" }, status),
-          !recognitionReady &&
-            React.createElement(
-              "p",
-              { className: "warning" },
-              recognitionMessage
-            )
-        ),
-        React.createElement(
-          "div",
-          { className: "panel" },
-          React.createElement("p", { className: "panel__label" }, "Transcript"),
-          React.createElement(
-            "p",
-            { className: "panel__text" },
-            transcript || "Your spoken tasks will appear here."
-          )
-        )
-      ),
-      React.createElement(
-        "div",
-        { className: "card" },
-        React.createElement(
-          "div",
-          { className: "card__header" },
-          React.createElement(
-            "div",
-            null,
-            React.createElement("h2", null, "Prioritized tasks"),
-            React.createElement(
-              "p",
-              { className: "muted" },
-              "Say tasks separated by “and” or “comma”. You can also type a list ",
-              "below if recording is unavailable."
-            )
-          )
-        ),
-        React.createElement(
-          "div",
-          { className: "input" },
-          React.createElement(
-            "label",
-            { htmlFor: "manualInput" },
-            "Manual entry"
-          ),
-          React.createElement("textarea", {
-            id: "manualInput",
-            placeholder: "Type tasks here...",
-            value: manualEntry,
-            onChange: (event) => setManualEntry(event.target.value),
-            rows: 4,
-          })
-        ),
-        React.createElement(
-          "ul",
-          { className: "task-list" },
-          tasks.length === 0
-            ? React.createElement(
-                "li",
-                { className: "task-list__empty" },
-                "No tasks yet. Add some above."
-              )
-            : tasks.map((task, index) =>
-                React.createElement(
-                  "li",
-                  { key: `${task.text}-${index}`, className: "task" },
-                  React.createElement(
-                    "div",
-                    null,
-                    React.createElement(
-                      "p",
-                      { className: "task__title" },
-                      task.text
-                    ),
-                    React.createElement(
-                      "p",
-                      { className: "task__meta" },
-                      `Ranked #${index + 1} · Score ${task.score.toFixed(1)}`
-                    )
-                  ),
-                  React.createElement(
-                    "span",
-                    { className: task.priority.className },
-                    task.priority.label
-                  )
-                )
-              )
-        )
-      )
-    ),
-    React.createElement(
-      "section",
-      { className: "card card--tips" },
-      React.createElement("h2", null, "Priority logic"),
-      React.createElement(
-        "ul",
-        null,
-        React.createElement(
-          "li",
-          null,
-          "Urgent keywords (\"urgent\", \"asap\", \"today\") score highest."
-        ),
-        React.createElement(
-          "li",
-          null,
-          "Important keywords (\"important\", \"priority\", \"must\") boost score."
-        ),
-        React.createElement(
-          "li",
-          null,
-          "Earlier tasks get a slight bonus so your first task stays near the top."
-        )
-      )
-    )
+  return (
+    <div className="page">
+      <header className="hero">
+        <div>
+          <p className="hero__eyebrow">Daily focus</p>
+          <h1>Voice Task Prioritizer</h1>
+          <p className="hero__subtitle">
+            Capture tasks by voice or text, then get a ranked to-do list.
+          </p>
+        </div>
+        <div className="hero__actions">
+          <button
+            className={
+              isRecording ? "button button--recording" : "button button--primary"
+            }
+            type="button"
+            onClick={handleRecord}
+            disabled={!recognitionReady}
+          >
+            {isRecording ? "Stop recording" : "Start recording"}
+          </button>
+          <button className="button button--ghost" type="button" onClick={handleClear}>
+            Clear list
+          </button>
+        </div>
+      </header>
+
+      <section className="grid">
+        <div className="card card--status">
+          <div>
+            <h2>Recording status</h2>
+            <p className="status">{status}</p>
+            {!recognitionReady && (
+              <p className="warning">{recognitionMessage}</p>
+            )}
+          </div>
+          <div className="panel">
+            <p className="panel__label">Transcript</p>
+            <p className="panel__text">
+              {transcript || "Your spoken tasks will appear here."}
+            </p>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card__header">
+            <div>
+              <h2>Prioritized tasks</h2>
+              <p className="muted">
+                Say tasks separated by “and” or “comma”. You can also type a list
+                below if recording is unavailable.
+              </p>
+            </div>
+          </div>
+          <div className="input">
+            <label htmlFor="manualInput">Manual entry</label>
+            <textarea
+              id="manualInput"
+              placeholder="Type tasks here..."
+              value={manualEntry}
+              onChange={(event) => setManualEntry(event.target.value)}
+              rows="4"
+            />
+          </div>
+          <ul className="task-list">
+            {tasks.length === 0 ? (
+              <li className="task-list__empty">No tasks yet. Add some above.</li>
+            ) : (
+              tasks.map((task, index) => (
+                <li key={`${task.text}-${index}`} className="task">
+                  <div>
+                    <p className="task__title">{task.text}</p>
+                    <p className="task__meta">
+                      Ranked #{index + 1} · Score {task.score.toFixed(1)}
+                    </p>
+                  </div>
+                  <span className={task.priority.className}>
+                    {task.priority.label}
+                  </span>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+      </section>
+
+      <section className="card card--tips">
+        <h2>Priority logic</h2>
+        <ul>
+          <li>Urgent keywords ("urgent", "asap", "today") score highest.</li>
+          <li>Important keywords ("important", "priority", "must") boost score.</li>
+          <li>Earlier tasks get a slight bonus so your first task stays near the top.</li>
+        </ul>
+      </section>
+    </div>
   );
 };
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(React.createElement(App));
+root.render(<App />);
