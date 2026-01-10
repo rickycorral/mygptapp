@@ -5,61 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Voice Task Prioritizer</title>
     <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+    />
   </head>
   <body>
-    <main class="app">
-      <header class="app__header">
-        <div>
-          <p class="app__eyebrow">Daily focus</p>
-          <h1>Voice Task Prioritizer</h1>
-          <p class="app__subtitle">
-            Record your voice, capture tasks, and get a prioritized to-do list.
-          </p>
-        </div>
-        <button id="recordButton" class="btn btn--primary" type="button">
-          Start recording
-        </button>
-      </header>
+    <div id="root"></div>
 
-      <section class="card">
-        <h2>Recording status</h2>
-        <p id="status" class="status">Ready to listen when you are.</p>
-        <div class="transcript">
-          <p class="transcript__label">Transcript</p>
-          <p id="transcript" class="transcript__text">
-            Your spoken tasks will appear here.
-          </p>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card__header">
-          <div>
-            <h2>Prioritized tasks</h2>
-            <p class="muted">
-              Say tasks separated by “and” or “comma”. Example: “Email the
-              budget report, schedule doctor appointment, finish urgent deck”.
-            </p>
-          </div>
-          <button id="clearButton" class="btn btn--ghost" type="button">
-            Clear list
-          </button>
-        </div>
-        <ul id="taskList" class="task-list">
-          <li class="task-list__empty">No tasks yet. Record a list to begin.</li>
-        </ul>
-      </section>
-
-      <section class="card card--tips">
-        <h2>Priority logic</h2>
-        <ul>
-          <li>Urgent keywords ("urgent", "asap", "today") score highest.</li>
-          <li>Important keywords ("important", "priority", "must") boost score.</li>
-          <li>Earlier tasks get a slight bonus so your first task stays near the top.</li>
-        </ul>
-      </section>
-    </main>
-
-    <script src="script.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="app.js"></script>
   </body>
 </html>
